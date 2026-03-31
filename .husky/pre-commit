@@ -1,0 +1,17 @@
+echo ""
+echo "🔎  Pre-commit — linting & formatting staged files…"
+echo ""
+
+pnpm exec lint-staged
+
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo ""
+  echo "❌  Pre-commit failed — fix the issues above, then try again."
+  echo ""
+  exit "$status"
+fi
+
+echo ""
+echo "✅  Pre-commit passed — nice work!"
+echo ""

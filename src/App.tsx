@@ -1,62 +1,62 @@
-import { useState, useEffect } from "react";
-import { AuthProvider, useAuth } from "./contexts/AuthContext";
-import { DataProvider } from "./contexts/DataContext";
-import { Sidebar } from "./components/Layout/Sidebar";
-import { Header } from "./components/Layout/Header";
-import { LoginForm } from "./components/Auth/LoginForm";
-import { RegisterForm } from "./components/Auth/RegisterForm";
-import { Home } from "./components/Sections/Home";
-import { SportSelection } from "./components/Sections/SportSelection";
-import { FieldList } from "./components/Sections/FieldList";
-import { FieldBooking } from "./components/Sections/FieldBooking";
-import { FieldDetails } from "./components/Sections/FieldDetails";
-import { Reservations } from "./components/Sections/Reservations";
-import { TournamentList } from "./components/Sections/TournamentList";
-import { Reports } from "./components/Sections/Reports";
-import { Contact } from "./components/Sections/Contact";
-import { Profile } from "./components/Sections/Profile";
-import { Settings } from "./components/Sections/Settings";
-import { Sport, Field } from "./types";
-import { Menu } from "lucide-react";
+import { useState, useEffect } from 'react';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { DataProvider } from './contexts/DataContext';
+import { Sidebar } from './components/Layout/Sidebar';
+import { Header } from './components/Layout/Header';
+import { LoginForm } from './components/Auth/LoginForm';
+import { RegisterForm } from './components/Auth/RegisterForm';
+import { Home } from './components/Sections/Home';
+import { SportSelection } from './components/Sections/SportSelection';
+import { FieldList } from './components/Sections/FieldList';
+import { FieldBooking } from './components/Sections/FieldBooking';
+import { FieldDetails } from './components/Sections/FieldDetails';
+import { Reservations } from './components/Sections/Reservations';
+import { TournamentList } from './components/Sections/TournamentList';
+import { Reports } from './components/Sections/Reports';
+import { Contact } from './components/Sections/Contact';
+import { Profile } from './components/Sections/Profile';
+import { Settings } from './components/Sections/Settings';
+import { Sport, Field } from './types';
+import { Menu } from 'lucide-react';
 
 type BookingFlow =
-  | "sport-selection"
-  | "field-list"
-  | "field-booking"
-  | "field-details";
+  | 'sport-selection'
+  | 'field-list'
+  | 'field-booking'
+  | 'field-details';
 
 function AppContent() {
   const { user, isLoading } = useAuth();
-  const [activeSection, setActiveSection] = useState("inicio");
-  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [activeSection, setActiveSection] = useState('inicio');
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   // Booking flow state
   const [bookingFlow, setBookingFlow] =
-    useState<BookingFlow>("sport-selection");
+    useState<BookingFlow>('sport-selection');
   const [selectedSport, setSelectedSport] = useState<Sport | null>(null);
   const [selectedField, setSelectedField] = useState<Field | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const isAdmin = user?.role === "admin";
-  const isEmployee = user?.role === "employee";
+  const isAdmin = user?.role === 'admin';
+  const isEmployee = user?.role === 'employee';
 
   // Redirect admin to reservations if they try to access other sections
   useEffect(() => {
-    if (isAdmin && activeSection !== "reservas") {
-      setActiveSection("reservas");
+    if (isAdmin && activeSection !== 'reservas') {
+      setActiveSection('reservas');
     }
   }, [isAdmin, activeSection]);
 
   const handleSectionChange = (section: string) => {
     // Admin can only access reservations
-    if (isAdmin && section !== "reservas") {
+    if (isAdmin && section !== 'reservas') {
       return;
     }
 
     // Employee puede acceder a inicio, reservas, reportes, contacto y ajustes
     if (
       isEmployee &&
-      !["inicio", "reservas", "reportes", "contacto", "ajustes"].includes(
+      !['inicio', 'reservas', 'reportes', 'contacto', 'ajustes'].includes(
         section
       )
     ) {
@@ -64,8 +64,8 @@ function AppContent() {
     }
 
     setActiveSection(section);
-    if (section === "canchas") {
-      setBookingFlow("sport-selection");
+    if (section === 'canchas') {
+      setBookingFlow('sport-selection');
       setSelectedSport(null);
       setSelectedField(null);
     }
@@ -73,39 +73,39 @@ function AppContent() {
 
   const handleSportSelect = (sport: Sport) => {
     setSelectedSport(sport);
-    setBookingFlow("field-list");
+    setBookingFlow('field-list');
   };
 
   const handleFieldSelect = (field: Field) => {
     setSelectedField(field);
-    setBookingFlow("field-booking");
+    setBookingFlow('field-booking');
   };
 
   const handleViewFieldDetails = (field: Field) => {
     setSelectedField(field);
-    setBookingFlow("field-details");
+    setBookingFlow('field-details');
   };
 
   const handleBookingComplete = () => {
-    setActiveSection("reservas");
-    setBookingFlow("sport-selection");
+    setActiveSection('reservas');
+    setBookingFlow('sport-selection');
     setSelectedSport(null);
     setSelectedField(null);
   };
 
   const handleBackToSportSelection = () => {
-    setBookingFlow("sport-selection");
+    setBookingFlow('sport-selection');
     setSelectedSport(null);
     setSelectedField(null);
   };
 
   const handleBackToFieldList = () => {
-    setBookingFlow("field-list");
+    setBookingFlow('field-list');
     setSelectedField(null);
   };
 
   const handleBackToFieldListFromDetails = () => {
-    setBookingFlow("field-list");
+    setBookingFlow('field-list');
     setSelectedField(null);
   };
 
@@ -124,14 +124,14 @@ function AppContent() {
 
         <div className="flex items-center justify-center pt-20">
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
-            {authMode === "login" ? (
+            {authMode === 'login' ? (
               <LoginForm
-                onSwitchToRegister={() => setAuthMode("register")}
+                onSwitchToRegister={() => setAuthMode('register')}
                 onClose={() => {}}
               />
             ) : (
               <RegisterForm
-                onSwitchToLogin={() => setAuthMode("login")}
+                onSwitchToLogin={() => setAuthMode('login')}
                 onClose={() => {}}
               />
             )}
@@ -150,15 +150,15 @@ function AppContent() {
     // Employee can access home, reservations, reports, and settings
     if (isEmployee) {
       switch (activeSection) {
-        case "inicio":
+        case 'inicio':
           return <Home onSectionChange={handleSectionChange} />;
-        case "reservas":
+        case 'reservas':
           return <Reservations onSectionChange={handleSectionChange} />;
-        case "reportes":
+        case 'reportes':
           return <Reports />;
-        case "ajustes":
+        case 'ajustes':
           return <Settings />;
-        case "contacto":
+        case 'contacto':
           return <Contact />;
         default:
           return <Home onSectionChange={handleSectionChange} />;
@@ -167,13 +167,13 @@ function AppContent() {
 
     // Regular users can access all sections except reports
     switch (activeSection) {
-      case "inicio":
+      case 'inicio':
         return <Home onSectionChange={handleSectionChange} />;
-      case "canchas":
+      case 'canchas':
         switch (bookingFlow) {
-          case "sport-selection":
+          case 'sport-selection':
             return <SportSelection onSportSelect={handleSportSelect} />;
-          case "field-list":
+          case 'field-list':
             return (
               <FieldList
                 sport={selectedSport!}
@@ -182,7 +182,7 @@ function AppContent() {
                 onBack={handleBackToSportSelection}
               />
             );
-          case "field-booking":
+          case 'field-booking':
             return (
               <FieldBooking
                 field={selectedField!}
@@ -190,7 +190,7 @@ function AppContent() {
                 onBookingComplete={handleBookingComplete}
               />
             );
-          case "field-details":
+          case 'field-details':
             return (
               <FieldDetails
                 field={selectedField!}
@@ -199,15 +199,15 @@ function AppContent() {
             );
         }
         break;
-      case "reservas":
+      case 'reservas':
         return <Reservations onSectionChange={handleSectionChange} />;
-      case "torneos":
+      case 'torneos':
         return <TournamentList />;
-      case "contacto":
+      case 'contacto':
         return <Contact />;
-      case "perfil":
+      case 'perfil':
         return <Profile />;
-      case "ajustes":
+      case 'ajustes':
         return <Settings />;
       default:
         return <Home onSectionChange={handleSectionChange} />;
@@ -226,9 +226,9 @@ function AppContent() {
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div
             className={`w-64 h-full bg-gray-900/95 backdrop-blur-sm flex flex-col transform transition-transform duration-300 ease-in-out ${
-              sidebarOpen ? "translate-x-0" : "-translate-x-full"
+              sidebarOpen ? 'translate-x-0' : '-translate-x-full'
             }`}
-            style={{ willChange: "transform" }}
+            style={{ willChange: 'transform' }}
           >
             <Sidebar
               activeSection={activeSection}
