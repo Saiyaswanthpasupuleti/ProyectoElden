@@ -42,19 +42,19 @@ git push origin feature/your-feature-name
 
 ### Prerequisites
 - Node.js 16 or higher
-- npm or yarn
+- pnpm
 - Firebase account (for backend functionality)
 
 ### Installation
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start development server
-npm run dev
+pnpm dev
 
 # Build for production
-npm run build
+pnpm build
 ```
 
 ## Issue Labels

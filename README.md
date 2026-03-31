@@ -28,7 +28,7 @@ Real-time sports field reservation management system with Firebase database.
 
 2. **Install dependencies**
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. **Configure Firebase**
@@ -38,7 +38,7 @@ Real-time sports field reservation management system with Firebase database.
 
 4. **Run the project**
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 5. **Open in browser**
@@ -120,7 +120,7 @@ If you had the previous version with IndexedDB:
 3. Deploy
 
 ### Firebase Hosting
-1. Install Firebase CLI: `npm install -g firebase-tools`
+1. Install Firebase CLI: `pnpm add -g firebase-tools`
 2. Sign in: `firebase login`
 3. Initialize: `firebase init hosting`
 4. Deploy: `firebase deploy`
@@ -145,10 +145,10 @@ If you had the previous version with IndexedDB:
 ## 📝 Available Scripts
 
 ```bash
-npm run dev          # Run in development mode
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run lint         # Run linter
+pnpm dev          # Run in development mode
+pnpm build        # Build for production
+pnpm preview      # Preview production build
+pnpm lint         # Run linter
 ```
 
 ## 🤝 Contributing
